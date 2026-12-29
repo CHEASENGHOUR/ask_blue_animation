@@ -29,6 +29,7 @@ def sub(k,current):
         return np.array([.28125+focal*right.dot(v)/front.dot(v),.5-focal*up.dot(v)/front.dot(v)])
     bird=shot['bird']
     lights=[(*bird[:2],bird[2]+.49,1,.55),(1.6,1.42,4,1,1.62),(-2,1.4,4.34,1,1.72)]
+    if "light" in shot:lights[0]=shot["light"]
     if i>=3:lights+=[(-.6,-.9,5,1,2.27)]
     lights+=[(0,0,0,1,0)]*(10-len(lights))
     args=np.array([*x0,0,0,*np.ravel(lights),*bird,*shot.get('coin',[0]*3),shot['actors'].get('R',[0,0,0])[2],*shot['params']],'f')
@@ -76,6 +77,8 @@ def sub(k,current):
     return bg,draw(bg)
 
 lib=dll
+lib.direct_frame.argtypes=[c.c_void_p]*3
+lib.direct_frame.restype=None
 lib.style.argtypes=[c.c_int,c.c_void_p]
 lib.shutter.argtypes=[c.c_float]
 lib.style.restype=lib.shutter.restype=None
@@ -85,16 +88,22 @@ detail=True
 kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(5,5))
 shots=m
 cuts={0,32,72,117,178,230,306,370,420,537,572,630,677,717,887,930,951,966,974,1009,1048,1074,1105,1190,1252,1292,1340,1379,1448,1530,1560,1613,1655,1698,1720,1780,1860}
-def sample(k,t):
-    a=shots[k]
-    if t:
+def sample(k,t,custom=None):
+    if custom:
+        scene,frame=custom
+        a,mat,cue=scene.sample(frame+t)
+        lib.direct_frame(stage,mat.ctypes.data,cue.ctypes.data)
+    else:
+        lib.direct_frame(stage,None,None)
+        a=shots[k]
+    if t and not custom:
         b=shots[k+(1 if t>0 else -1)]
         a=a.copy()
         for key in ('camera','bird','coin','params'):
             x=np.array(a[key]);y=np.array(b[key])
             if x.shape==y.shape and abs(x-y).max()<2:
                 a[key]=(x+(y-x)*abs(t)).tolist()
-    lib.shutter(t)
+    lib.shutter(0 if custom else t)
     mask.fill(0)
     bg,z=sub(k,a)
     small=cv.resize(bg,(320,568) if detail else (180,320),interpolation=cv.INTER_AREA)
@@ -117,6 +126,17 @@ def sample(k,t):
     soft[edge!=0]=(44,20,17)
     return soft
 def render(k):
+    if isinstance(k,tuple):
+        from director import scene
+        spec,j=k
+        shot=scene(spec)
+        def draw(t):
+            return sample(shot.k,t,(shot,j))
+        out=draw(0)
+        if shot.shutter and 0<j<shot.frames-1:
+            sides=cv.addWeighted(draw(-shot.shutter),.5,draw(shot.shutter),.5,0)
+            out=cv.addWeighted(out,.5,sides,.5,0)
+        return cv.GaussianBlur(out,(3,3),.49)
     out=sample(k,0)
     if k not in cuts and k+1 not in cuts and any(a<=k<b for a,b in [(0,42),(423,473),(681,742),(804,881),(896,927),(944,969),(1030,1048),(1381,1406),(1548,1715)]):
         sides=cv.addWeighted(sample(k,-.21),.5,sample(k,.21),.5,0)

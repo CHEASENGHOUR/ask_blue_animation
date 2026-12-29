@@ -175,7 +175,7 @@ struct Stage{
  }
  void tube(V a,V b,float r,V color){
   V axis=(b-a).unit();
-  V side=axis.cross({0,1,0}).unit(),out=axis.cross(side);
+  V side=axis.cross(fabsf(axis.y)>.99f?V{1,0,0}:V{0,1,0}).unit(),out=axis.cross(side);
   Projected prev[2];
   for(int i=0;i<=16;i++){
    float theta=6.2831853f*i/16;
@@ -187,6 +187,7 @@ struct Stage{
   }
  }
  #include "variant.h"
+ #include "director.h"
  void fire(int i){
    if(level[i]<=.001f)return;
    V pt=bulb[i];
@@ -226,9 +227,10 @@ struct Stage{
   }
   if(N==6){scene=k;turn=k==0;slide=(k==1||k==5)?1:0;brush={.135f,-.435f,1.98f};handle={.36f,0,.933f};}
   else{scene=int(q[59]);turn=q[60];slide=q[61];brush={q[62],q[63],q[64]};handle={sinf(q[65]),0,cosf(q[65])};}
-  extra=q+59;scene=int(extra[12]);subject=0;set();subject=1;
+  extra=q+59;scene=int(extra[12]);subject=0;if(rig)direct();else set();subject=1;
   M sample[201];
   for(int j=0;j<bones;j++){
+    if(rig){sample[j]=rig[j];continue;}
     M a=poses[k*bones+j], b=poses[clamp(k+(phase<0?-1:1),0,N-1)*bones+j];
     float f=fabsf(phase);
     sample[j]={a.a+(b.a-a.a)*f,a.x+(b.x-a.x)*f,a.b+(b.b-a.b)*f,a.y+(b.y-a.y)*f,a.c+(b.c-a.c)*f,a.z+(b.z-a.z)*f};
@@ -249,6 +251,7 @@ struct Stage{
   
  }
 };
+extern "C" void direct_frame(Stage* s,const M* rig,const float* cue){s->rig=rig;s->cue=cue;}
 extern "C" Stage* open_stage(const char* path){try{return new Stage(path);}catch(...){return nullptr;}}
 extern "C" void render(Stage* s,int frame,int w,int h,const float* q,unsigned char* dst,float* z){s->frame(frame,w,h,q,dst,z);}
 // Soft ambient occlusion from nearby surfaces. Ignore depth jumps at silhouettes.

@@ -30,3 +30,11 @@
 /jobs/
 /node_modules/
 **/__pycache__/
+!/skills/ask-blue/scripts/scene/director.h
+!/skills/ask-blue/scripts/director.py
+!/skills/ask-blue/scripts/review.py
+!/skills/ask-blue/references/directing.md
+!/examples/catch.json
+!/examples/catch.py
+!/skills/ask-blue/scripts/test_director.py
+!/skills/ask-blue/scripts/mix.py

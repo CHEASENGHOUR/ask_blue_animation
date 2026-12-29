@@ -1,4 +1,4 @@
-# Directing the available shots
+# Optional preset shots
 
 Each action plays once at the original 30 fps. The renderer computes geometry, depth, lighting and edges for each frame. The poses and camera paths are baked. Captions are independent of mouth shapes. Pacing comes from shot choice, not stretching the contact frames.
 

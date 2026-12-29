@@ -35,6 +35,15 @@ def plan(data):
         raise ValueError('Supply 1–100 shots')
     timeline = []
     for i, shot in enumerate(data['shots'], 1):
+        if isinstance(shot,dict) and 'frames' in shot:
+            from director import scene
+            spec=json.dumps(shot,sort_keys=True)
+            obj=scene(spec)
+            text=shot.get('caption','')
+            if not isinstance(text,str) or len(text)>min(70,math.ceil(obj.frames*22/FPS)) or any(not c.isprintable() for c in text):
+                raise ValueError(f'Invalid or too long caption in shot {i}')
+            timeline.extend(((spec,j),text) for j in range(obj.frames))
+            continue
         if not isinstance(shot, dict) or set(shot)-{'action','caption'}:
             raise ValueError(f'Unexpected fields in shot {i}')
         name, text = shot.get('action'), shot.get('caption','')
@@ -95,9 +104,18 @@ def run():
         return
     if not a.script:ap.error('Supply a JSON script or --list')
     data=sys.stdin.read(65537) if str(a.script)=='-' else a.script.read_text(encoding='utf8')
-    if len(data)>65536:ap.error('Script exceeds 64 KiB')
+    if len(data)>65536 and str(a.script)=='-':ap.error('Bot script exceeds 64 KiB')
     frames=plan(json.loads(data))
     print(f'{len(frames)} frames at 30 fps, {len(frames)/FPS:.3f} seconds',flush=True)
+    if any(isinstance(k,tuple) for k,_ in frames):
+        from director import scene
+        for k,_ in frames:
+            if isinstance(k,tuple):
+                obj=scene(k[0])
+                obj.sample(k[1])
+                if a.check and obj.shutter and 0<k[1]<obj.frames-1:
+                    obj.sample(k[1]-obj.shutter)
+                    obj.sample(k[1]+obj.shutter)
     if a.check:return
     if not a.output or a.output.suffix.lower()!='.mp4':ap.error('Supply an output .mp4')
     output=a.output.absolute()

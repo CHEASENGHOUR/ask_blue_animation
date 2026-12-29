@@ -4,3 +4,13 @@
 !/delivery/
 /delivery/*
 !/delivery/ask-blue/
+!/.github/
+/.github/*
+!/.github/README.md
+!/.opencode/
+/.opencode/*
+!/.opencode/skills/
+/.opencode/skills/*
+!/.opencode/skills/ask-blue/
+/.opencode/skills/ask-blue/*
+!/.opencode/skills/ask-blue/SKILL.md

@@ -8,16 +8,37 @@ import uuid
 from render import ACTIONS, plan
 
 def definition():
-    return {'name':'render_ask_blue','description':'Animate up to eight Style C shots with captions. No sound.',
-        'parameters':{'type':'object','additionalProperties':False,'required':['shots'],'properties':{
-            'shots':{'type':'array','minItems':1,'maxItems':8,'items':{'type':'object',
-            'additionalProperties':False,'required':['action','caption'],'properties':{
-                'action':{'type':'string','enum':list(ACTIONS)},'caption':{'type':'string','maxLength':70}}}}}}}
+    return {
+        'name':'render_ask_blue',
+        'description':('Render silent Style C animation. Author new motion using the directing guide. '
+                       'Send shots with frames and rig tracks, or use an optional preset.'),
+        'parameters':{
+            'type':'object','additionalProperties':False,'required':['shots'],
+            'properties':{'shots':{'type':'array','minItems':1,'maxItems':8,'items':{
+                'type':'object','additionalProperties':False,
+                'properties':{
+                    'action':{'type':'string','enum':list(ACTIONS)},
+                    'caption':{'type':'string','maxLength':70},
+                    'frames':{'type':'integer','minimum':1,'maximum':900},
+                    'pose':{'type':'integer','minimum':717,'maximum':886},
+                    'set':{'type':'string','enum':['sky','lift','city','fair','theatre']},
+                    'shutter':{'type':'number','minimum':0,'maximum':.5},
+                    'camera':{'type':'array'},'light':{'type':'array'},
+                    'Blue':{'type':'object'},'Red':{'type':'object'},'Pip':{'type':'object'},
+                    'props':{'type':'array','items':{'type':'object'}}
+                }
+            }}}
+        }
+    }
 
 def run(data):
+    if not isinstance(data,dict) or not isinstance(data.get('shots'),list) or len(data['shots'])>8:
+        raise ValueError('Supply 1–8 shots')
+    for shot in data['shots']:
+        if isinstance(shot,dict) and 'props' in shot and (not isinstance(shot['props'],list) or len(shot['props'])>48):
+            raise ValueError('Up to 48 props per bot shot')
     frames=plan(data)
-    if len(data['shots'])>8:
-        raise ValueError('Maximum eight shots per bot call')
+    if len(frames)>900:raise ValueError('Up to 900 frames per bot job')
     out=Path('jobs')/(uuid.uuid4().hex+'.mp4')
     subprocess.run([sys.executable,str(Path(__file__).with_name('render.py')),'-',str(out)],
         input=json.dumps(data),text=True,stdout=sys.stderr,check=True,timeout=1800)
@@ -30,4 +51,4 @@ if __name__=='__main__':
         raw=sys.stdin.read(65537)
         if len(raw)>65536:sys.exit('Oversized request')
         try:print(json.dumps(run(json.loads(raw))))
-        except (ValueError,subprocess.SubprocessError) as exc:sys.exit(str(exc))
+        except (TypeError,ValueError,subprocess.SubprocessError) as exc:sys.exit(str(exc))

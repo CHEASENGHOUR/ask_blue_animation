@@ -93,7 +93,7 @@
  V gold=rgb(0xffae29), cream=rgb(0xffedaf),steel=rgb(0x223151),coal=rgb(0x101627);
  // Revolved shells with two strip lights, a bevel highlight and dark reflected floor.
  void shell(V a,V b,float width,float depth,V metal,int n=28){
-   V axis=(b-a).unit(),side=axis.cross(axisY).unit(),out=side.cross(axis);
+   V axis=(b-a).unit(),side=axis.cross(fabsf(axis.y)>.99f?V{1,0,0}:axisY).unit(),out=side.cross(axis);
    float len=sqrtf((b-a).dot(b-a))*.5f;
    auto point=[&](float u,float v){
       V p=(a+b)*.5f+axis*(len*sinf(v))+side*(width*cosf(u)*cosf(v))+out*(depth*sinf(u)*cosf(v));
