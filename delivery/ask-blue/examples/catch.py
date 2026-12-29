@@ -33,16 +33,22 @@ scene=dict(frames=120,set='lift',pose=750,shutter=.18,
              anchors=[dict(on='Blue.rightHand',offset=[.055,0,.225],weight=[[0,1],[35,1],[35.01,0]]),
                       dict(on='Red.leftHand',offset=[-.055,0,.225],weight=[[55.99,0],[56,1]])])],
  light=[[j,x,y,z+.31,1,1.25] for j,x,y,z in ball])
-Path(__file__).with_suffix('.json').write_text(json.dumps({'shots':[scene]},indent=1))
 
-# Procedural effects only. Soft cloth, air passing the camera, glove impact.
+
+# Keep example outputs outside the portable installation.
 if __name__=='__main__':
     import numpy as np
     import wave
     out=Path('jobs/effects')
     out.mkdir(parents=True,exist_ok=True)
     rng=np.random.default_rng(73)
-    cues=[]
+    (out.parent/'catch.json').write_text(json.dumps({'shots':[scene]},indent=1))
+    scripts=Path(__file__).resolve().parents[1]/'skills'/'ask-blue'/'scripts'
+    with wave.open(str(scripts/'sounds/box-v2/night_city.wav'),'rb') as src:
+        with wave.open(str(out/'air.wav'),'wb') as dst:
+            dst.setparams((1,2,48000,0,'NONE','NONE'))
+            dst.writeframes(src.readframes(scene['frames']*1600))
+    cues=[dict(frame=0,file='air.wav')]
     def sound(key,start,length,gain,smoothing,attack):
         t=np.arange(int(48000*length))/48000
         noise=np.convolve(rng.normal(size=len(t)),np.hanning(smoothing),mode='same')

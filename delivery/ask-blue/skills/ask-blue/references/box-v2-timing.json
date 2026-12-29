@@ -1,0 +1,152 @@
+{
+  "fps": 30,
+  "frames": 384,
+  "zero_based": true,
+  "open": [
+    31,
+    64
+  ],
+  "music": [
+    [
+      53,
+      172
+    ],
+    [
+      229,
+      384
+    ]
+  ],
+  "double_take": 62,
+  "hear": 102,
+  "head_turn": 106,
+  "walk": 115,
+  "look": 171,
+  "first_reaction": 175,
+  "surprise_big": 184,
+  "flinch": 188,
+  "blue_jump": 233,
+  "red_jump": 237,
+  "contact": [
+    292,
+    293
+  ],
+  "shared_laugh": [
+    339,
+    383
+  ],
+  "glint": 373,
+  "sounds": [
+    [
+      31,
+      "touch"
+    ],
+    [
+      32,
+      "hinge"
+    ],
+    [
+      53,
+      "shimmer"
+    ],
+    [
+      96,
+      "small"
+    ],
+    [
+      101,
+      "foot"
+    ],
+    [
+      115,
+      "foot"
+    ],
+    [
+      128,
+      "foot"
+    ],
+    [
+      141,
+      "foot"
+    ],
+    [
+      154,
+      "foot"
+    ],
+    [
+      162,
+      "foot"
+    ],
+    [
+      170,
+      "foot"
+    ],
+    [
+      184,
+      "big"
+    ],
+    [
+      189,
+      "foot"
+    ],
+    [
+      190,
+      "foot"
+    ],
+    [
+      233,
+      "medium"
+    ],
+    [
+      237,
+      "medium"
+    ],
+    [
+      238,
+      "foot"
+    ],
+    [
+      242,
+      "foot"
+    ],
+    [
+      262,
+      "foot"
+    ],
+    [
+      265,
+      "foot"
+    ],
+    [
+      275,
+      "foot"
+    ],
+    [
+      278,
+      "foot"
+    ],
+    [
+      292,
+      "clap"
+    ],
+    [
+      312,
+      "foot"
+    ],
+    [
+      315,
+      "foot"
+    ],
+    [
+      321,
+      "foot"
+    ],
+    [
+      324,
+      "foot"
+    ],
+    [
+      370,
+      "sparkle"
+    ]
+  ]
+}

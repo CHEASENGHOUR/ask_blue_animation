@@ -1,0 +1,93 @@
+{
+  "name": "laugh_burst",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Upright, holding in laugh",
+  "end_pose": "Standing after forward bend",
+  "shot": {
+    "performance": "laugh_burst"
+  },
+  "default_end_face": "happy",
+  "accent_frame": 12,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.4718,
+        -0.3106,
+        1.2593
+      ],
+      "right_hand": [
+        0.5617,
+        0.0597,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2382,
+        -0.0853,
+        0.129
+      ],
+      "right_foot": [
+        0.2382,
+        0.0853,
+        0.129
+      ],
+      "heading": [
+        0.3373,
+        -0.9414,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.4718,
+        -0.3106,
+        1.2593
+      ],
+      "right_hand": [
+        0.5617,
+        0.0597,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2382,
+        -0.0853,
+        0.129
+      ],
+      "right_foot": [
+        0.2382,
+        0.0853,
+        0.129
+      ],
+      "heading": [
+        0.3373,
+        -0.9414,
+        -0.0
+      ]
+    }
+  }
+}

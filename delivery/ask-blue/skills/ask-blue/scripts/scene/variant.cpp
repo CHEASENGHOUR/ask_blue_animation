@@ -37,6 +37,68 @@ V rgb(int n){return {float(n>>16),float(n>>8&255),float(n&255)};}
 float smooth(float u){u=clamp1(u);return u*u*(3-2*u);}
 float spot(float x,float y,float w){float a=(x*x+y*y)/(w*w); return 1.f/(1+a*a);}
 struct Stage{
+ int walking=0;
+ bool meetingPalms=false;
+ vector<unsigned char> surface;
+ int headSurface=0,decal=0;
+ const float *expression[3]={};
+ // Signed-distance facial ink on the actual rasterized head. The fragment
+ // has already passed both the sphere silhouette test and the depth test.
+ V expressionInk(V base,V p,int actor,float aa){
+   auto e=expression[actor];
+   const M& h=rig[actor==1?0:37];
+   V v=p-V{h.x,h.y,h.z};
+   V local=h.a*v.x+h.b*v.y+h.c*v.z;
+   if(local.y>-.35f)return base;
+   float x=local.x,z=local.z;
+   V light=rgb(actor==1?0xffeed8:0xe1fbff),dark=rgb(0x220f21);
+   auto paint=[&](float d,V color){
+     float coverage=smooth(.5f-d/aa);
+     base=base*(1-coverage)+color*coverage;
+   };
+   // Eyes blend from upright ovals to happy arcs. Gaze is independent of jaw.
+   float gaze=x-e[5],side=gaze<0?-1:1;
+   float sz=e[side<0?2:3],arc=e[4],tilt=e[10];
+   float u=gaze-side*.209f, w=.046f*sz+.044f*arc;
+   float a=u/w;
+   if(fabsf(a)<1.5f){
+     float y=z-e[6]-arc*(.046f-.073f*a*a)-tilt*side*u;
+     float r=(.067f*sz)*(1-arc)+.017f*arc;
+     r=max(.008f,r);
+     float shut=e[14];
+     float oval=(sqrtf(a*a+sq(y/r))-1)*min(r,w);
+     // Occlude from the top and carry a full-width lid over the iris.
+     float lid=(1-1.61f*shut)*r+.012f*shut*a*a;
+     float closed=max(fabsf(y-lid)-.013f,w*(fabsf(a)-1.14f));
+     float shape=max(oval,y-lid);
+     if(shut>.01f)shape=min(shape,closed+.013f*(1-shut));
+     if(shut>=.999f)shape=closed;
+     paint(shape,light);
+   }
+   // Round vowels, open grins and closed curved mouths use one continuous contour.
+   float halfW=e[7],halfH=e[8],smile=e[9],q=x/halfW;
+   if(fabsf(q)<1.3f){
+     float y=z-e[12]-smile*q*q;
+     float d=(sqrtf(q*q+sq(y/halfH))-1)*halfH;
+     float open=smooth((halfH-.014f)*25);
+     V inside=dark*open+light*(1-open);
+     if(halfH>.038f){
+       float tongue=smooth((1-sq(q/.74f)-sq((y/halfH+.78f)/.49f))*10);
+       inside=inside*(1-tongue)+rgb(0xf47c7a)*tongue;
+       if(e[13]>.01f){
+         float teeth=smooth((y/halfH-(1-.57f*e[13]))*22)*e[13];
+         inside=inside*(1-teeth)+light*teeth;
+       }
+     }
+     paint(d,inside);
+   }
+   return base;
+ }
+ static int feature(int bone){
+   if(bone>=74)return 0;
+   int n=bone%37;
+   return (n==2||n==18||n>=34)?1+bone/37:0;
+ }
  vector<Vertex> mesh;vector<Tri> tris;vector<M> poses;
  vector<Projected> pp;int bones,N,W,H,k;
  V eye,front,right,up,bulb[10],warm{255,147,57};
@@ -80,8 +142,14 @@ struct Stage{
     if(s<-.00001f||t<-.00001f||s+t>1.00001f)continue;
     float inv=a.z+(b.z-a.z)*s+(c.z-a.z)*t;
     int id=j*W+i;
-    if(inv<=depth[id])continue;
-    depth[id]=inv;if(mode)maskptr[id]=subject;
+    // Facial ink only covers visible fragments of its own sphere.
+    if(decal){
+      if(surface[id]!=decal)continue;
+    }else{
+      if(inv<=depth[id])continue;
+      surface[id]=headSurface;
+    }
+    if(!decal)depth[id]=inv;if(mode)maskptr[id]=subject;
     V q=(ca+cb*s+cc*t)*(1.f/inv);
     if(mode==2 && q.x<-450.f){
       float l=q.y;
@@ -89,6 +157,10 @@ struct Stage{
       // A thin colored edge inside the ink contour and a small window reflection.
       q=q*(.924f+.092f*l)+(coral?V{56,66,38}:V{45,75,60})*(.7f*smooth((.32f-facing)*6.5f));
       q=q+V{49,52,43}*(.33f*glint+.46f*smooth((glint-.54f)*7));
+    }
+    if(headSurface && !decal && expression[headSurface]){
+      V at=eye+(front+(right*(i+.5f-W*.5f)+up*(H*.5f-j-.5f))*(1/lens))*(1/inv);
+      q=expressionInk(q,at,headSurface,1.25f/(inv*lens));
     }
     if(wood){
       V at=eye+(front+(right*(i+.5f-W*.5f)+up*(H*.5f-j-.5f))*(1/lens))*(1/inv);
@@ -216,6 +288,9 @@ struct Stage{
    }
  }
  void frame(int j,int w,int h,const float* q,unsigned char* dst,float* z){
+  meetingPalms=false;
+  expression[1]=expression[2]=nullptr;
+  surface.assign(w*h,0);headSurface=decal=0;
   W=w;H=h;k=j;image=dst;depth=z;
   eye={q[0],q[1],q[2]};front=(V{q[3],q[4],q[5]}-eye).unit();
   right=front.cross({0,0,1}).unit();up=right.cross(front);lens=H*q[6];
@@ -237,20 +312,63 @@ struct Stage{
   }
   for(size_t i=0;i<mesh.size();i++){
    auto &v=mesh[i];auto &m=sample[int(v.bone)];
-   V pos=m.point(v.p); 
+   V local=v.p;
+   // Fit the jacket under its floating trim in profile. Leave the lapel,
+   // shirt and tie layers intact and adjust only the front of the fabric.
+   int bone=int(v.bone),tag=int(v.material)%10;
+   if(((bone==1 && (walking&1))||(bone==38 && (walking&2))) && tag==1 && local.y<0){
+     float z=local.z;
+     float radius=z<.41f?.265f-.05f*(z+.01f):z<1.f?.244f+.106f*(z-.41f):.307f-.56f*(z-1.f);
+     if(z<1.11f) local.y*=1.f+(.299f/radius-1.f)*smooth(-local.y/.2f);
+   }
+   if((walking&4) && bone==1){
+     // Tailoring follows the reclining jacket. Keep the rear support plane flat.
+     float flat=smooth(-sample[1].a.z)*smooth(-sample[1].c.y);
+     if(local.y>0)local.y+=flat*(min(.265f,local.y*1.12f)-local.y);
+     if(tag!=1 && local.y<0){
+       float y=-.299f*(1.f-.53f*sq(local.x/.48f));
+       local.y+=flat*(y-(tag==7?.019f:tag==6?.014f:.008f)-local.y);
+     }
+   }
+   V pos=m.point(local);
+   if(meetingPalms){
+     // Compress the soft pads against their shared tangent plane.
+     if(bone>=135 && bone<152)pos.x=min(pos.x,0.f);
+     if(bone>=84 && bone<101)pos.x=max(pos.x,0.f);
+   }
    if(abs(pos.x)>14||pos.z<-10|| (scene==6 && (v.material>=60||v.material==20|| (v.material>=10&&v.material<20)||v.material==26))){pp[i].z=-1;continue;} if(v.material>=25&&v.material<30){
     // Curvature changes sign through neutral without collapsing the bevel.
     float arc=.045f*sq(v.p.x/.15f);
     V axis={m.a.z,m.b.z,m.c.z};
-    float sign=m.c.z<0?-1.f:1.f;
+    auto &h=sample[bone>=37?37:0];
+    float sign=axis.dot({h.a.z,h.b.z,h.c.z})<0?-1.f:1.f;
     pos=pos+axis.unit()*(v.p.z-arc)*(sign*1.18f-sqrtf(axis.dot(axis)));
     pp[i]=project(pos,rgb(v.material!=26?0xe1fbff:0xffeed8));
    }else pp[i]=project(pos,shade(pos,m.norm(v.n),int(v.material)));
+   if(int face=feature(bone)){
+     auto &h=sample[face==2?37:0];
+     V center{h.x,h.y,h.z},normal=(pos-center).unit();
+     if((pos-center).dot(pos-center)<sq(.684f)){pp[i].z=-1;continue;}
+     pos=center+normal*.707f;
+     if(normal.dot((eye-pos).unit())<=.03f)pp[i].z=-1;
+     else pp[i]=project(pos,pp[i].color);
+   }
   }
-  for(auto t:tris)triangle(pp[t.a],pp[t.b],pp[t.c]);
-  
+  for(auto t:tris){
+    int b=int(mesh[t.a].bone);
+    if(feature(b))continue;
+    headSurface=b==0?1:b==37?2:0;
+    triangle(pp[t.a],pp[t.b],pp[t.c]);
+  }
+  for(auto t:tris){
+    decal=feature(int(mesh[t.a].bone));
+    if(decal&&!expression[decal])triangle(pp[t.a],pp[t.b],pp[t.c]);
+  }
+  headSurface=decal=0;
+
  }
 };
+extern "C" void walking_cast(Stage* s,int mask){s->walking=mask;}
 extern "C" void direct_frame(Stage* s,const M* rig,const float* cue){s->rig=rig;s->cue=cue;}
 extern "C" Stage* open_stage(const char* path){try{return new Stage(path);}catch(...){return nullptr;}}
 extern "C" void render(Stage* s,int frame,int w,int h,const float* q,unsigned char* dst,float* z){s->frame(frame,w,h,q,dst,z);}

@@ -6,17 +6,24 @@ import subprocess
 import sys
 import uuid
 from render import ACTIONS, plan
+from library import entries
 
 def definition():
     return {
         'name':'render_ask_blue',
-        'description':('Render silent Style C animation. Author new motion using the directing guide. '
+        'description':('Render Style C animation with named moves or original tracking. Author new motion using the directing guide. '
                        'Send shots with frames and rig tracks, or use an optional preset.'),
         'parameters':{
             'type':'object','additionalProperties':False,'required':['shots'],
             'properties':{'shots':{'type':'array','minItems':1,'maxItems':8,'items':{
                 'type':'object','additionalProperties':False,
                 'properties':{
+                    'move':{'type':'string','enum':list(entries())},
+                    'actor':{'type':'string','enum':['Red','Blue']},
+                    'origin':{'type':'array'},
+                    'strength':{'type':'string','enum':['small','medium','big']},
+                    'end_face':{'type':'string','enum':['curious','worried','nervous','annoyed','happy','neutral']},
+                    'loops':{'type':'integer','minimum':1,'maximum':109},
                     'action':{'type':'string','enum':list(ACTIONS)},
                     'caption':{'type':'string','maxLength':70},
                     'frames':{'type':'integer','minimum':1,'maximum':900},
@@ -42,7 +49,7 @@ def run(data):
     out=Path('jobs')/(uuid.uuid4().hex+'.mp4')
     subprocess.run([sys.executable,str(Path(__file__).with_name('render.py')),'-',str(out)],
         input=json.dumps(data),text=True,stdout=sys.stderr,check=True,timeout=1800)
-    return {'file':str(out),'frames':len(frames),'fps':30,'audio':False}
+    return {'file':str(out),'frames':len(frames),'fps':30,'audio':True}
 
 if __name__=='__main__':
     if sys.argv[1:]==['--schema']:

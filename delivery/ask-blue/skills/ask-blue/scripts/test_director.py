@@ -17,8 +17,11 @@ class TestScenes(unittest.TestCase):
         np.testing.assert_allclose(m[54,:,3],[-1,-.1,.13],atol=1e-5)
         self.assertEqual(a['actors'],{'B':[0,0,0]})
     def test_transfer(self):
-        source=Path(__file__).parents[3]/'examples/catch.json'
-        if not source.exists():self.skipTest('Repository example required')
+        skill=Path(__file__).resolve().parent.parent
+        if skill.parent.name!='skills':
+            self.skipTest('Full portable package example')
+        source=skill.parent.parent/'examples/catch.json'
+        if not source.exists():self.skipTest('Full portable package example')
         s=Scene(json.loads(source.read_text())['shots'][0])
         for t in range(s.frames):
             a,m,c=s.sample(t)

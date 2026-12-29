@@ -4,7 +4,23 @@ Direct original vertical animation with Blue, Red and Pip. A coding agent turns 
 
 If you cloned the full repository, first run `cd delivery/ask-blue`. If you unpacked the standalone ZIP, open its ask-blue folder.
 
+[Movement library](skills/ask-blue/library/README.md) · [The Little Box v2](skills/ask-blue/references/The-Little-Box-v2.mp4)
+
+Run `python skills/ask-blue/scripts/render.py --list-moves` for the 46 moves and two walking sequences. Use `{"shots":[{"move":"victory","strength":"medium","end_face":"happy"}]}` for a named reaction. The earlier preset shots remain available through `--list`.
+
 [Directing guide](skills/ask-blue/references/directing.md) · [New scene](examples/catch.py) · [Handoff sheet](skills/ask-blue/references/exchange.jpg) · [Landing sheet](skills/ask-blue/references/catch.jpg) · [Action guide](skills/ask-blue/references/actions.md)
+
+## Install just the skill
+
+Copy the entire `skills/ask-blue/` folder into your agent’s skills directory. Keep the library, references, motion captures, sound licenses and scripts together. The local renderer needs the dependencies below. If installing only the skill, run the following from its folder in a Python virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/verify_install.py --render
+python scripts/render.py --list-moves
+```
+
+The offline check tests the motion library, verifies all 18 capture files, decodes the approved reference and compiles a short temporary render. It writes no video into the installed skill.
 
 ## Quick start
 
@@ -16,20 +32,22 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r skills/ask-blue/requirements.txt
 d=skills/ask-blue/scripts
-python "$d/test_director.py"
+python "$d/verify_install.py" --render
 python examples/catch.py
-python "$d/render.py" examples/catch.json --check
-python "$d/mix.py" examples/catch.json jobs/effects/cues.json jobs/sound.wav
-python "$d/render.py" examples/catch.json jobs/first.mp4 --audio jobs/sound.wav --jobs 4
+python "$d/render.py" jobs/catch.json --check
+python "$d/mix.py" jobs/catch.json jobs/effects/cues.json jobs/sound.wav
+python "$d/render.py" jobs/catch.json jobs/first.mp4 --audio jobs/sound.wav --jobs 4
 python "$d/review.py" jobs/first.mp4 jobs/review --step 1
 ```
 
-The Little Sun runs four seconds. Blue throws a turquoise ball. Red catches it. Pip flies from one head to the other. The generator writes examples/catch.json and synthetic sound effects under jobs/effects. Use a separate plan for your own film. Two earlier preset examples are in examples/demo.json and examples/landing.json. Choose a new output name on each run. Use `--jobs 1` on limited machines or `--jobs 4` for more CPU parallelism. Use `--draft` for 540 × 960 output. For a different installed font, set ASK_BLUE_FONT to its absolute TTF path.
+The default soundtrack includes quiet city air. A timed `--audio` WAV replaces this ambience, so include a bed in that mix unless the script requests silence. Use `--silent` for an explicitly silent export.
+
+The Little Sun runs four seconds. Blue throws a turquoise ball. Red catches it. Pip flies from one head to the other. The generator writes jobs/catch.json and a mix of recorded air and procedural effects under jobs/effects. Use a separate plan for your own film. Two earlier preset examples are in examples/demo.json and examples/landing.json. Choose a new output name on each run. Use `--jobs 1` on limited machines or `--jobs 4` for more CPU parallelism. Use `--draft` for 540 × 960 output. For a different installed font, set ASK_BLUE_FONT to its absolute TTF path.
 
 ## Call the skill
 
 - **Claude Code** — from this checkout start `claude --plugin-dir .` and invoke `/ask-blue:ask-blue`. See [Claude Code skills](https://code.claude.com/docs/en/skills).
-- **OpenCode** — open the checkout as a project. Ask “Load the ask-blue skill and render examples/catch.json to jobs/test.mp4.” The [project skill](https://opencode.ai/docs/skills/) points at the same instructions.
+- **OpenCode** — open the checkout as a project. Ask “Load the ask-blue skill and render jobs/catch.json to jobs/test.mp4.” The [project skill](https://opencode.ai/docs/skills/) points at the same instructions.
 - **Codex and other file-based agents** — open this directory and ask the agent to follow `skills/ask-blue/SKILL.md`. For a standalone installation copy that entire directory, including scripts, scene and references, into the host’s skills directory. Avoid replacing a full studio skill with the same name.
 - **DeepSeek or Grok in a bot** — configure the local bot executor using the steps below. A chat interface without file and command tools can generate the shot JSON, which you render locally.
 
@@ -51,8 +69,8 @@ A new shot starts from a single rig pose. The agent authors 3D motion with cubic
 
 This is an authoring toolkit. The CLI accepts JSON, so plain-language direction requires an agent or human author. It ships with three characters. New skeletons, cloth simulation, automatic collision resolution, automatic speech and phoneme recognition need additional tools or development. Inspect poses for intersections, weight, finger placement and framing. Bot calls are limited to 8 shots, 48 props per shot, 64 KiB and 900 frames. Render longer work locally.
 
-The portable package includes character and motion data and two contact sheets. Share only where you have permission to distribute those assets. Motion data was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. [CMU Graphics Lab](https://mocap.cs.cmu.edu/). No redistribution license for the studio’s own work is selected here.
+The portable package includes character and motion data, two contact sheets, the approved reference MP4, a timing sheet, recorded sounds and the complete movement library. Share only where you have permission to distribute those assets. Motion data was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. [CMU Graphics Lab](https://mocap.cs.cmu.edu/). No redistribution license for the studio’s own work is selected here.
 
 ## Sharing with Git
 
-The standalone archive can be initialized as its own repository. When working in an existing clone, keep its current Git root. The release .gitignore lists 32 package files explicitly. Review changes before committing. Meshes, motion data and reference sheets are visible to every reader of the repository. Keep local scripts, WAVs, credentials and exports under jobs/ and out of Git.
+The standalone archive can be initialized as its own repository. When working in an existing clone, keep its current Git root. The release allowlist includes the movement cards, licensed sounds and approved Little Box reference. Private job folders stay local. Review changes before committing. Meshes, motion data and reference sheets are visible to every reader of the repository. Keep local scripts, WAVs, credentials and exports under jobs/ and out of Git.

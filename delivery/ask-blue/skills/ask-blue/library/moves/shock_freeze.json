@@ -1,0 +1,93 @@
+{
+  "name": "shock_freeze",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Holding ball in two hands",
+  "end_pose": "Hands empty, looking down",
+  "shot": {
+    "performance": "shock_freeze"
+  },
+  "default_end_face": "worried",
+  "accent_frame": 10,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.4348,
+        -0.7447,
+        1.981
+      ],
+      "right_hand": [
+        0.1377,
+        -0.8519,
+        1.981
+      ],
+      "left_foot": [
+        -0.2487,
+        0.0465,
+        0.129
+      ],
+      "right_foot": [
+        0.2487,
+        -0.0465,
+        0.129
+      ],
+      "heading": [
+        -0.1839,
+        -0.9829,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.69,
+        -0.697,
+        2.012
+      ],
+      "right_hand": [
+        0.3913,
+        -0.8993,
+        2.012
+      ],
+      "left_foot": [
+        -0.2487,
+        0.0465,
+        0.129
+      ],
+      "right_foot": [
+        0.2487,
+        -0.0465,
+        0.129
+      ],
+      "heading": [
+        -0.1839,
+        -0.9829,
+        -0.0
+      ]
+    }
+  }
+}

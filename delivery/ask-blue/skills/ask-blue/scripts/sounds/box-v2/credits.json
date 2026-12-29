@@ -1,0 +1,134 @@
+{
+  "license": "../CC0-1.0.txt",
+  "recordings": {
+    "box": {
+      "title": "Wooden Box: Open / Close 1 by Sheyvan",
+      "page": "https://freesound.org/people/Sheyvan/sounds/475266/",
+      "source": "https://cdn.freesound.org/previews/475/475266_3248005-hq.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "92492eaa802e787601e279b40792561c3fd0703cccac73f13863a20a3411e430"
+    },
+    "city": {
+      "title": "180912 Night city rumble quiet distant traffic roof urban residential TORONTO.flac by TRP",
+      "page": "https://freesound.org/people/TRP/sounds/572530/",
+      "source": "https://cdn.freesound.org/previews/572/572530_97550-hq.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "adc07ff5864be862415479e2aa0e290927a42351922d57e175dd988cb62535ec"
+    },
+    "clap": {
+      "title": "Clap 1.wav by Sorinious_Genious",
+      "page": "https://freesound.org/people/Sorinious_Genious/sounds/561089/",
+      "source": "https://cdn.freesound.org/previews/561/561089_12517458-hq.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "c842384f30d06f12103aeae4d736bccab74530a58ce8296fc4b15d6f903f01f9"
+    },
+    "creak": {
+      "title": "cabinetcreak.wav by yaanick",
+      "page": "https://freesound.org/people/yaanick/sounds/570303/",
+      "source": "https://cdn.freesound.org/previews/570/570303_11901208-hq.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "86f4a952179275bcded8fbf54f6d120026cc3923a645350d597982e3fd03cae3"
+    },
+    "spark": {
+      "title": "Aluminum Wind Chimes 06 by loganzsound",
+      "page": "https://freesound.org/people/loganzsound/sounds/874680/",
+      "source": "https://cdn.freesound.org/previews/874/874680_16682330-hq.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "ec34cd4af2149361f483d51e6c38dbcde3a024a36fb65b6a94462dffdd5e4a1e"
+    },
+    "step": {
+      "title": "Dry Footsteps Loop by qubodup",
+      "page": "https://freesound.org/people/qubodup/sounds/816017/",
+      "source": "https://cdn.freesound.org/previews/816/816017_71257-hq.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "bb8078018c5483dff1a26b77efce8120100917fadcdeb7997fed83889d0a4eba"
+    },
+    "music": {
+      "creator": "shaunhillyard",
+      "title": "A Ukulele Tune",
+      "page": "https://freesound.org/people/shaunhillyard/sounds/830500/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "preview": "https://cdn.freesound.org/previews/830/830500_4759831-hq.mp3",
+      "sha256": "d3d092ac0f4fdba13fc622c41f27deb07c3b4601e08622f37f557f65fb8feae3"
+    }
+  },
+  "clips": {
+    "night_city.wav": {
+      "recording": "city",
+      "offset_seconds": 4,
+      "speed": 1,
+      "samples": 614400,
+      "sha256": "7ba2ca506a0e59df4a349dfaaf7f3abeb6b725055015d83e019acf9f28f6ab98"
+    },
+    "box_touch.wav": {
+      "recording": "box",
+      "offset_seconds": 0.416,
+      "speed": 0.89,
+      "samples": 15456,
+      "sha256": "c3fac26f460bf97f722d42a0f1feabe11a3ae4b1d6875d52561c3586128f6a33"
+    },
+    "wood_creak.wav": {
+      "recording": "creak",
+      "offset_seconds": 0,
+      "speed": 1.135,
+      "samples": 52320,
+      "sha256": "06a539a79af8c7b7314007e185941912b4933e2a9e44447dfdc6f34ed4dd62ec"
+    },
+    "shimmer.wav": {
+      "recording": "spark",
+      "offset_seconds": 0.809,
+      "speed": 1.65,
+      "samples": 71520,
+      "sha256": "0fca934f067bf9588e602f1bc300ba80c139b8bb90322b0273d3e31a149c0dd6"
+    },
+    "footstep_1.wav": {
+      "recording": "step",
+      "offset_seconds": 0.708,
+      "speed": 0.84,
+      "samples": 12096,
+      "sha256": "d180cc997d01e2b338c0a4445f79b745544ec21d86c9611407f35bd32903ea3b"
+    },
+    "footstep_2.wav": {
+      "recording": "step",
+      "offset_seconds": 1.023,
+      "speed": 0.885,
+      "samples": 12096,
+      "sha256": "6ece21024df8f25132075c26bc832af99852b62c19324ff689ee969aad189d30"
+    },
+    "footstep_3.wav": {
+      "recording": "step",
+      "offset_seconds": 1.36,
+      "speed": 0.9299999999999999,
+      "samples": 12096,
+      "sha256": "36e3b6eeadbb89ebb824a7b06ebde3ffd09d1ab46435075c67996e20cf988cfc"
+    },
+    "footstep_4.wav": {
+      "recording": "step",
+      "offset_seconds": 2.01,
+      "speed": 0.975,
+      "samples": 12096,
+      "sha256": "65e24f2b7bb96c8904dd34d95cbb144ffc66a51a43a522c674921370988bfe10"
+    },
+    "high_five_clap.wav": {
+      "recording": "clap",
+      "offset_seconds": 0,
+      "speed": 1,
+      "samples": 19008,
+      "sha256": "dce1031e9e2e39f6bfa69832937884a984487a44b81666a1ad254f48a3ebe2c6"
+    },
+    "sparkle.wav": {
+      "recording": "spark",
+      "offset_seconds": 4.35,
+      "speed": 1.79,
+      "samples": 22320,
+      "sha256": "192d30066969019710157a312563a8ad2ef9f5928a6e4f16f00cc6853a7e31c7"
+    },
+    "ukulele.wav": {
+      "recording": "music",
+      "offset_seconds": 0,
+      "speed": 1,
+      "samples": 576000,
+      "sha256": "ed5302aab932c3a9d2fc15782f131ede74b01e6f026c04eeaf1139f02e39bbb2"
+    }
+  }
+}

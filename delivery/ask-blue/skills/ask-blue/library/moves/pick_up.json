@@ -1,0 +1,97 @@
+{
+  "name": "pick_up",
+  "category": "acting",
+  "frames": 112,
+  "fps": 30,
+  "seconds": 3.733333,
+  "loop": false,
+  "start_pose": "Standing over ball",
+  "end_pose": "Upright, ball held in both hands",
+  "shot": {
+    "performance": "pick_up"
+  },
+  "phase_ends": [
+    20,
+    75,
+    96,
+    112
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.291
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.407
+      ],
+      "left_hand": [
+        -0.3439,
+        -0.4395,
+        1.31
+      ],
+      "right_hand": [
+        0.4967,
+        0.2544,
+        1.31
+      ],
+      "left_foot": [
+        -0.2275,
+        -0.1878,
+        0.129
+      ],
+      "right_foot": [
+        0.2275,
+        0.1878,
+        0.129
+      ],
+      "heading": [
+        0.6365,
+        -0.7712,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.291
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.407
+      ],
+      "left_hand": [
+        0.2302,
+        -0.7682,
+        1.806
+      ],
+      "right_hand": [
+        0.7118,
+        -0.3707,
+        1.806
+      ],
+      "left_foot": [
+        -0.2275,
+        -0.1878,
+        0.129
+      ],
+      "right_foot": [
+        0.2275,
+        0.1878,
+        0.129
+      ],
+      "heading": [
+        0.6365,
+        -0.7712,
+        -0.0
+      ]
+    }
+  }
+}

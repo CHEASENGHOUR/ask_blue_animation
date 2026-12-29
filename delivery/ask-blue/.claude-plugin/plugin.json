@@ -1,1 +1,5 @@
-{"name":"ask-blue","version":"2.0.0","description":"Render original vertical stories using Blue, Red and Pip in Style C."}
+{
+  "name": "ask-blue",
+  "version": "2.1.0",
+  "description": "Direct and render original Style C animation with Blue, Red and Pip, the movement library and The Little Box v2 reference."
+}

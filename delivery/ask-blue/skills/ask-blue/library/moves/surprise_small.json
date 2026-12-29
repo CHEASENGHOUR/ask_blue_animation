@@ -1,0 +1,93 @@
+{
+  "name": "surprise_small",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Standing relaxed",
+  "end_pose": "Upright after quick turn",
+  "shot": {
+    "performance": "surprise_small"
+  },
+  "default_end_face": "curious",
+  "accent_frame": 12,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5639,
+        -0.0328,
+        1.2593
+      ],
+      "right_hand": [
+        0.5161,
+        -0.2294,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2489,
+        0.0453,
+        0.129
+      ],
+      "right_foot": [
+        0.2489,
+        -0.0453,
+        0.129
+      ],
+      "heading": [
+        -0.179,
+        -0.9838,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5639,
+        -0.0328,
+        1.2593
+      ],
+      "right_hand": [
+        0.5161,
+        -0.2294,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2489,
+        0.0453,
+        0.129
+      ],
+      "right_foot": [
+        0.2489,
+        -0.0453,
+        0.129
+      ],
+      "heading": [
+        -0.179,
+        -0.9838,
+        -0.0
+      ]
+    }
+  }
+}

@@ -101,6 +101,17 @@ def anchors(items,actors):
     return apply
 
 def actor(obj,name):
+    if isinstance(obj,dict) and 'walk' in obj:
+        fields(obj,['walk','origin'])
+        from walk import frame
+        direction=obj['walk']
+        from locomotion import MOVES,apply
+        if isinstance(direction,str) and direction in MOVES:
+            origin=vector(obj.get('origin',[0,0,0]),3)
+            return lambda m,t:apply(m,name,t,direction,origin)
+        require(direction in ('left','right'),'Walk left or right')
+        origin=vector(obj.get('origin',[0,0,0]),3)
+        return lambda m,t:frame(m,name,min(149,max(0,t)),direction,origin)
     base,glove=HANDS[name]
     channels=dict(jaw=1,root=3,turn=1,lean=3,head=3,lids=1,**{side+k:n for side in ('left','right')
         for k,n in [('Hand',3),('Wrist',3),('Curl',5),('Foot',3),('Pole',3)]})
@@ -160,6 +171,7 @@ class Scene:
         self.camera=track(s.get('camera',[0,-6.25,2.65,0,-.35,2.22,.85]),7)
         self.light=track(s.get('light',[0,-1,4,1,.5]),5)
         self.actors={k:actor(s[k],k) for k in HANDS if k in s}
+        self.walking=sum(bit for role,bit in [('Red',1),('Blue',2)] if role in self.actors and 'walk' in s[role])
         self.shutter=s.get('shutter',0)
         require(type(self.shutter) in (int,float) and 0<=self.shutter<=.5,'Invalid shutter')
         self.pip={}
@@ -214,4 +226,8 @@ class Scene:
 @lru_cache(maxsize=16)
 def scene(spec):
     import json
-    return Scene(json.loads(spec))
+    shot=json.loads(spec)
+    if isinstance(shot,dict) and "performance" in shot:
+        from acting import Performance
+        return Performance(shot)
+    return Scene(shot)

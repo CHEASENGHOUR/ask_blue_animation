@@ -1,0 +1,96 @@
+{
+  "name": "turn_left",
+  "category": "travel",
+  "frames": 60,
+  "fps": 30,
+  "seconds": 2.0,
+  "loop": false,
+  "start_pose": "Standing front",
+  "end_pose": "Standing left, feet replanted",
+  "shot": {
+    "walk": "turn_left",
+    "origin": [
+      0.195,
+      0.09,
+      0.0
+    ]
+  },
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.195,
+        0.09,
+        3.1965
+      ],
+      "hips": [
+        0.195,
+        0.09,
+        1.4065
+      ],
+      "left_hand": [
+        -0.3109,
+        0.09,
+        1.3104
+      ],
+      "right_hand": [
+        0.7009,
+        0.09,
+        1.3104
+      ],
+      "left_foot": [
+        -0.007,
+        0.09,
+        0.129
+      ],
+      "right_foot": [
+        0.397,
+        0.09,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        -0.195,
+        -0.09,
+        3.197
+      ],
+      "hips": [
+        -0.195,
+        -0.09,
+        1.407
+      ],
+      "left_hand": [
+        -0.195,
+        0.4159,
+        1.3109
+      ],
+      "right_hand": [
+        -0.195,
+        -0.5959,
+        1.3109
+      ],
+      "left_foot": [
+        -0.195,
+        0.112,
+        0.129
+      ],
+      "right_foot": [
+        -0.195,
+        -0.292,
+        0.129
+      ],
+      "heading": [
+        -1.0,
+        -0.0,
+        -0.0
+      ]
+    }
+  }
+}

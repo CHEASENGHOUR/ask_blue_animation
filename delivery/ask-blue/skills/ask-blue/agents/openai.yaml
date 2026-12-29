@@ -1,4 +1,4 @@
 interface:
   display_name: "Ask Blue"
   short_description: "Animate Blue, Red and Pip from a short script"
-  default_prompt: "Use $ask-blue to plan and render my script with original Style C movement."
+  default_prompt: "Use $ask-blue to plan and render my script using the movement library and The Little Box v2 as the quality example. Create new Style C actions where needed."

@@ -1,0 +1,93 @@
+{
+  "name": "hype_jump",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Standing ready",
+  "end_pose": "Balanced after jump, fists down",
+  "shot": {
+    "performance": "hype_jump"
+  },
+  "default_end_face": "happy",
+  "accent_frame": 14,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.288
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.404
+      ],
+      "left_hand": [
+        -0.5568,
+        0.0526,
+        1.2703
+      ],
+      "right_hand": [
+        0.478,
+        -0.2903,
+        1.2703
+      ],
+      "left_foot": [
+        -0.2259,
+        0.0749,
+        0.129
+      ],
+      "right_foot": [
+        0.2259,
+        -0.0749,
+        0.129
+      ],
+      "heading": [
+        -0.3146,
+        -0.9492,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.288
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.404
+      ],
+      "left_hand": [
+        -0.5568,
+        0.0526,
+        1.2703
+      ],
+      "right_hand": [
+        0.478,
+        -0.2903,
+        1.2703
+      ],
+      "left_foot": [
+        -0.2259,
+        0.0749,
+        0.129
+      ],
+      "right_foot": [
+        0.2259,
+        -0.0749,
+        0.129
+      ],
+      "heading": [
+        -0.3146,
+        -0.9492,
+        -0.0
+      ]
+    }
+  }
+}

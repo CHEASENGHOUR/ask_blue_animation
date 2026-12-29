@@ -1,0 +1,97 @@
+{
+  "name": "shrug",
+  "category": "acting",
+  "frames": 66,
+  "fps": 30,
+  "seconds": 2.2,
+  "loop": false,
+  "start_pose": "Shoulders relaxed",
+  "end_pose": "Shoulders lowered, hands relaxed",
+  "shot": {
+    "performance": "shrug"
+  },
+  "phase_ends": [
+    11,
+    39,
+    55,
+    66
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.52,
+        -0.075,
+        1.33
+      ],
+      "right_hand": [
+        0.52,
+        -0.075,
+        1.33
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.52,
+        -0.075,
+        1.33
+      ],
+      "right_hand": [
+        0.52,
+        -0.075,
+        1.33
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -0.9803,
+        -0.0
+      ]
+    }
+  }
+}

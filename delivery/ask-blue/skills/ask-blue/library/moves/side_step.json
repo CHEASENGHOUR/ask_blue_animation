@@ -1,0 +1,96 @@
+{
+  "name": "side_step",
+  "category": "travel",
+  "frames": 74,
+  "fps": 30,
+  "seconds": 2.466667,
+  "loop": false,
+  "start_pose": "Standing front, feet apart",
+  "end_pose": "Facing front, two short steps right",
+  "shot": {
+    "walk": "side_step",
+    "origin": [
+      -0.58,
+      -0.0,
+      0.0
+    ]
+  },
+  "first_frame": {
+    "Red": {
+      "head": [
+        -0.58,
+        0.0,
+        3.1965
+      ],
+      "hips": [
+        -0.58,
+        0.0,
+        1.4065
+      ],
+      "left_hand": [
+        -1.0859,
+        0.0,
+        1.3104
+      ],
+      "right_hand": [
+        -0.0741,
+        0.0,
+        1.3104
+      ],
+      "left_foot": [
+        -0.782,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        -0.378,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.58,
+        0.0,
+        3.197
+      ],
+      "hips": [
+        0.58,
+        0.0,
+        1.407
+      ],
+      "left_hand": [
+        0.0741,
+        -0.0,
+        1.3109
+      ],
+      "right_hand": [
+        1.0859,
+        0.0,
+        1.3109
+      ],
+      "left_foot": [
+        0.378,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.782,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  }
+}

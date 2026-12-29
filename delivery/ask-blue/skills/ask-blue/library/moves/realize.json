@@ -1,0 +1,93 @@
+{
+  "name": "realize",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Standing attentive",
+  "end_pose": "Upright, finger lowered",
+  "shot": {
+    "performance": "realize"
+  },
+  "default_end_face": "happy",
+  "accent_frame": 14,
+  "first_frame": {
+    "Red": {
+      "head": [
+        -0.037,
+        -0.1498,
+        3.2717
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5621,
+        0.0133,
+        1.2488
+      ],
+      "right_hand": [
+        0.5037,
+        -0.2498,
+        1.2488
+      ],
+      "left_foot": [
+        -0.2456,
+        0.0606,
+        0.129
+      ],
+      "right_foot": [
+        0.2456,
+        -0.0606,
+        0.129
+      ],
+      "heading": [
+        -0.2388,
+        -0.9676,
+        -0.0819
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        -0.037,
+        -0.1498,
+        3.2717
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5621,
+        0.0133,
+        1.2488
+      ],
+      "right_hand": [
+        0.5037,
+        -0.2498,
+        1.2488
+      ],
+      "left_foot": [
+        -0.2456,
+        0.0606,
+        0.129
+      ],
+      "right_foot": [
+        0.2456,
+        -0.0606,
+        0.129
+      ],
+      "heading": [
+        -0.2388,
+        -0.9676,
+        -0.0819
+      ]
+    }
+  }
+}

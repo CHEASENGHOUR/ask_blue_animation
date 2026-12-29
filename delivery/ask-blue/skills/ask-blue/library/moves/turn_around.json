@@ -1,0 +1,96 @@
+{
+  "name": "turn_around",
+  "category": "travel",
+  "frames": 88,
+  "fps": 30,
+  "seconds": 2.933333,
+  "loop": false,
+  "start_pose": "Standing front",
+  "end_pose": "Standing facing away",
+  "shot": {
+    "walk": "turn_around",
+    "origin": [
+      -0.285,
+      -0.105,
+      0.0
+    ]
+  },
+  "first_frame": {
+    "Red": {
+      "head": [
+        -0.285,
+        -0.105,
+        3.1965
+      ],
+      "hips": [
+        -0.285,
+        -0.105,
+        1.4065
+      ],
+      "left_hand": [
+        -0.7909,
+        -0.105,
+        1.3104
+      ],
+      "right_hand": [
+        0.2209,
+        -0.105,
+        1.3104
+      ],
+      "left_foot": [
+        -0.487,
+        -0.105,
+        0.129
+      ],
+      "right_foot": [
+        -0.083,
+        -0.105,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.285,
+        0.105,
+        3.197
+      ],
+      "hips": [
+        0.285,
+        0.105,
+        1.407
+      ],
+      "left_hand": [
+        0.7909,
+        0.105,
+        1.3109
+      ],
+      "right_hand": [
+        -0.2209,
+        0.105,
+        1.3109
+      ],
+      "left_foot": [
+        0.487,
+        0.105,
+        0.129
+      ],
+      "right_foot": [
+        0.083,
+        0.105,
+        0.129
+      ],
+      "heading": [
+        0.0,
+        1.0,
+        -0.0
+      ]
+    }
+  }
+}

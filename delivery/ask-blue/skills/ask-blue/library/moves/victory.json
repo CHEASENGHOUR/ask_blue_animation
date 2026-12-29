@@ -1,0 +1,93 @@
+{
+  "name": "victory",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Standing ready",
+  "end_pose": "Standing after fist pull",
+  "shot": {
+    "performance": "victory"
+  },
+  "default_end_face": "happy",
+  "accent_frame": 13,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5131,
+        -0.2361,
+        1.2593
+      ],
+      "right_hand": [
+        0.5642,
+        -0.0255,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2483,
+        -0.0485,
+        0.129
+      ],
+      "right_foot": [
+        0.2483,
+        0.0485,
+        0.129
+      ],
+      "heading": [
+        0.1918,
+        -0.9814,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5131,
+        -0.2361,
+        1.2593
+      ],
+      "right_hand": [
+        0.5642,
+        -0.0255,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2483,
+        -0.0485,
+        0.129
+      ],
+      "right_foot": [
+        0.2483,
+        0.0485,
+        0.129
+      ],
+      "heading": [
+        0.1918,
+        -0.9814,
+        -0.0
+      ]
+    }
+  }
+}

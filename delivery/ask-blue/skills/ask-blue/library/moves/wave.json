@@ -1,0 +1,97 @@
+{
+  "name": "wave",
+  "category": "acting",
+  "frames": 87,
+  "fps": 30,
+  "seconds": 2.9,
+  "loop": false,
+  "start_pose": "Standing, arm lowered",
+  "end_pose": "Arm lowered after wave",
+  "shot": {
+    "performance": "wave"
+  },
+  "phase_ends": [
+    15,
+    61,
+    76,
+    87
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.527,
+        -0.08,
+        1.326
+      ],
+      "right_hand": [
+        0.54,
+        -0.11,
+        1.33
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.527,
+        -0.08,
+        1.326
+      ],
+      "right_hand": [
+        0.54,
+        -0.11,
+        1.33
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0033,
+        -0.0
+      ]
+    }
+  }
+}

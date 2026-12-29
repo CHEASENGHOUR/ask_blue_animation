@@ -1,0 +1,97 @@
+{
+  "name": "kneel",
+  "category": "acting",
+  "frames": 98,
+  "fps": 30,
+  "seconds": 3.266667,
+  "loop": false,
+  "start_pose": "Standing balanced",
+  "end_pose": "One knee down, front foot planted",
+  "shot": {
+    "performance": "kneel"
+  },
+  "phase_ends": [
+    20,
+    67,
+    82,
+    98
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.2116,
+        -0.4925,
+        1.3
+      ],
+      "right_hand": [
+        0.3192,
+        0.4357,
+        1.329
+      ],
+      "left_foot": [
+        -0.1309,
+        -0.1718,
+        0.129
+      ],
+      "right_foot": [
+        0.1309,
+        0.1718,
+        0.129
+      ],
+      "heading": [
+        0.7956,
+        -0.6058,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0223,
+        -0.0169,
+        2.7006
+      ],
+      "hips": [
+        -0.0676,
+        0.0515,
+        0.82
+      ],
+      "left_hand": [
+        0.279,
+        -0.4638,
+        1.095
+      ],
+      "right_hand": [
+        0.2516,
+        0.4872,
+        0.899
+      ],
+      "left_foot": [
+        0.2932,
+        -0.4948,
+        0.129
+      ],
+      "right_foot": [
+        -0.4388,
+        0.6056,
+        0.3736
+      ],
+      "heading": [
+        0.7942,
+        -0.6047,
+        -0.06
+      ]
+    }
+  }
+}

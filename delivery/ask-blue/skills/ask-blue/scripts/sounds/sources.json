@@ -1,0 +1,51 @@
+{
+  "recordings": {
+    "pops": {
+      "creator": "qubodup",
+      "title": "Mouth Pop",
+      "page": "https://freesound.org/people/qubodup/sounds/188797/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "preview": "https://cdn.freesound.org/previews/188/188797_71257-hq.mp3",
+      "sha256": "7e7f1accc54f5776e1b6740488aaab7d4dd3a16cd8221864e7ea36d1747f6ca5"
+    },
+    "hit": {
+      "creator": "utti6463",
+      "title": "Punch_Pack.flac",
+      "page": "https://freesound.org/people/utti6463/sounds/372878/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "preview": "https://cdn.freesound.org/previews/372/372878_3379008-hq.mp3",
+      "sha256": "53ce9ec7fcd2e9932c4bf818ec6bae2ddf838fb5455aa3a4e2fa06cde960c1d2"
+    },
+    "music": {
+      "creator": "shaunhillyard",
+      "title": "A Ukulele Tune",
+      "page": "https://freesound.org/people/shaunhillyard/sounds/830500/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "preview": "https://cdn.freesound.org/previews/830/830500_4759831-hq.mp3",
+      "sha256": "d3d092ac0f4fdba13fc622c41f27deb07c3b4601e08622f37f557f65fb8feae3"
+    }
+  },
+  "cuts": [
+    {
+      "file": "small.wav",
+      "source": "pops",
+      "offset_seconds": 6.185333,
+      "speed": 1.0,
+      "sha256": "b32ea94f50f7a00c4fd11f62c9b786120637bec4a01d22c5a64d8f34cfa49be4"
+    },
+    {
+      "file": "medium.wav",
+      "source": "pops",
+      "offset_seconds": 9.326375,
+      "speed": 1.0,
+      "sha256": "36d12dacbb34b8b2964305ee65c8169c0511036216533ee13d6ac3119625c95d"
+    },
+    {
+      "file": "big.wav",
+      "source": "hit",
+      "offset_seconds": 81.204708,
+      "speed": 0.83,
+      "sha256": "2d3a493bb8f44dec73950e2e06d0a4093a7913248b464f804cee882294ebc661"
+    }
+  ]
+}

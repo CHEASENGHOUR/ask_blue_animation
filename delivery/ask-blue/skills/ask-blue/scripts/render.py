@@ -33,8 +33,16 @@ def plan(data):
         raise ValueError('Expected an object with a shots array')
     if not 1 <= len(data['shots']) <= 100:
         raise ValueError('Supply 1–100 shots')
+    from library import resolve
     timeline = []
+    big_hits = 0
     for i, shot in enumerate(data['shots'], 1):
+        if isinstance(shot, dict):
+            if 'move' in shot:
+                shot = resolve(shot)
+            big_hits += shot.get('strength') == 'big'
+            if big_hits > 2:
+                raise ValueError('Use at most two BIG reactions in a video')
         if isinstance(shot,dict) and 'frames' in shot:
             from director import scene
             spec=json.dumps(shot,sort_keys=True)
@@ -93,11 +101,20 @@ def run():
     ap.add_argument('script',nargs='?',type=Path)
     ap.add_argument('output',nargs='?',type=Path)
     ap.add_argument('--list',action='store_true')
+    ap.add_argument('--list-moves',action='store_true')
+    ap.add_argument('--silent',action='store_true',help='Explicitly request a silent export')
     ap.add_argument('--check',action='store_true')
     ap.add_argument('--draft',action='store_true',help='Encode 540x960')
     ap.add_argument('--jobs',type=int,choices=range(1,9),default=2)
     ap.add_argument('--audio',type=Path,help='Local, timed PCM WAV soundtrack')
+    ap.add_argument('--music',type=Path,help='Timed 16-bit PCM WAV music, cut before big reactions')
     a=ap.parse_args()
+    if a.list_moves:
+        from library import show
+        show()
+        return
+    if a.silent and (a.audio or a.music):
+        ap.error('--silent cannot be combined with a soundtrack')
     if a.list:
         for key,(start,end) in ACTIONS.items():
             print(f'{key:12} {(end-start)/FPS:5.2f}s  {end-start:3} frames')
@@ -105,7 +122,8 @@ def run():
     if not a.script:ap.error('Supply a JSON script or --list')
     data=sys.stdin.read(65537) if str(a.script)=='-' else a.script.read_text(encoding='utf8')
     if len(data)>65536 and str(a.script)=='-':ap.error('Bot script exceeds 64 KiB')
-    frames=plan(json.loads(data))
+    script=json.loads(data)
+    frames=plan(script)
     print(f'{len(frames)} frames at 30 fps, {len(frames)/FPS:.3f} seconds',flush=True)
     if any(isinstance(k,tuple) for k,_ in frames):
         from director import scene
@@ -134,6 +152,17 @@ def run():
     width=540 if a.draft else 1080
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as td:
+        from strength import events,soundtrack
+        cues=events(frames)
+        default_bed = not a.audio and not a.silent
+        if default_bed:
+            from library import ambience
+            a.audio=Path(td)/'ambience.wav'
+            ambience(len(frames),a.audio)
+        if not a.silent and (cues or a.music or default_bed):
+            track=Path(td)/'mix.wav'
+            soundtrack(len(frames),cues,track,a.music,a.audio)
+            audio=['-i',str(track),'-map','0:v','-map','1:a','-c:a','aac','-b:a','192k']
         lib=Path(td)/'stage.so'
         target=Path(td)/'video.mp4'
         sp.run(['g++','-O3','-std=c++17','-shared','-fPIC','-ffast-math',
@@ -152,7 +181,7 @@ def run():
         v=info[0]
         if (int(v['nb_read_frames']),v['width'],v['height'],v['avg_frame_rate'])!=(len(frames),width,width*16//9,'30/1'):
             raise RuntimeError('Unexpected video dimensions, frame count or rate')
-        if a.audio and not any(t['codec_type']=='audio' for t in info):raise RuntimeError('Missing audio')
+        if not a.silent and (a.audio or a.music or cues) and not any(t['codec_type']=='audio' for t in info):raise RuntimeError('Missing audio')
         os.link(target,output)
     print(output)
 

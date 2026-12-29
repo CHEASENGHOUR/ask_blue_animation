@@ -1,0 +1,97 @@
+{
+  "name": "excited_bounce",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": true,
+  "start_pose": "Standing ready",
+  "end_pose": "Feet flat after final bounce",
+  "shot": {
+    "performance": "excited_bounce"
+  },
+  "default_end_face": "happy",
+  "accent_frame": 18,
+  "cycle_frames": 8,
+  "intro_frames": 14,
+  "outro_frames": 14,
+  "default_loops": 2,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.564,
+        -0.03,
+        1.2593
+      ],
+      "right_hand": [
+        0.515,
+        -0.2319,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2487,
+        0.0465,
+        0.129
+      ],
+      "right_foot": [
+        0.2487,
+        -0.0465,
+        0.129
+      ],
+      "heading": [
+        -0.1839,
+        -0.9829,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.564,
+        -0.03,
+        1.2593
+      ],
+      "right_hand": [
+        0.515,
+        -0.2319,
+        1.2593
+      ],
+      "left_foot": [
+        -0.2487,
+        0.0465,
+        0.129
+      ],
+      "right_foot": [
+        0.2487,
+        -0.0465,
+        0.129
+      ],
+      "heading": [
+        -0.1839,
+        -0.9829,
+        -0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "shake_head",
+  "category": "acting",
+  "frames": 69,
+  "fps": 30,
+  "seconds": 2.3,
+  "loop": false,
+  "start_pose": "Facing ahead",
+  "end_pose": "Facing ahead after head shake",
+  "shot": {
+    "performance": "shake_head"
+  },
+  "phase_ends": [
+    11,
+    47,
+    58,
+    69
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.527,
+        -0.08,
+        1.326
+      ],
+      "right_hand": [
+        0.527,
+        -0.08,
+        1.326
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.527,
+        -0.08,
+        1.326
+      ],
+      "right_hand": [
+        0.527,
+        -0.08,
+        1.326
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -0.9815,
+        -0.0
+      ]
+    }
+  }
+}

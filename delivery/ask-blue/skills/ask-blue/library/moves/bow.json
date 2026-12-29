@@ -1,0 +1,97 @@
+{
+  "name": "bow",
+  "category": "acting",
+  "frames": 114,
+  "fps": 30,
+  "seconds": 3.8,
+  "loop": false,
+  "start_pose": "Upright, hands beside legs",
+  "end_pose": "Upright, feet together",
+  "shot": {
+    "performance": "bow"
+  },
+  "phase_ends": [
+    20,
+    62,
+    101,
+    114
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.306
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.422
+      ],
+      "left_hand": [
+        -0.2416,
+        -0.4413,
+        1.367
+      ],
+      "right_hand": [
+        0.3815,
+        0.328,
+        1.367
+      ],
+      "left_foot": [
+        -0.1353,
+        -0.1671,
+        0.129
+      ],
+      "right_foot": [
+        0.1353,
+        0.1671,
+        0.129
+      ],
+      "heading": [
+        0.7771,
+        -0.6294,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.306
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.422
+      ],
+      "left_hand": [
+        -0.2416,
+        -0.4413,
+        1.367
+      ],
+      "right_hand": [
+        0.3815,
+        0.328,
+        1.367
+      ],
+      "left_foot": [
+        -0.1089,
+        -0.1344,
+        0.129
+      ],
+      "right_foot": [
+        0.1089,
+        0.1344,
+        0.129
+      ],
+      "heading": [
+        0.7771,
+        -0.6294,
+        -0.0
+      ]
+    }
+  }
+}

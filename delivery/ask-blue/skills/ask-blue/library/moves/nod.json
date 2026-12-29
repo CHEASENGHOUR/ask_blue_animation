@@ -1,0 +1,97 @@
+{
+  "name": "nod",
+  "category": "acting",
+  "frames": 66,
+  "fps": 30,
+  "seconds": 2.2,
+  "loop": false,
+  "start_pose": "Standing, head level",
+  "end_pose": "Head level after nod",
+  "shot": {
+    "performance": "nod"
+  },
+  "phase_ends": [
+    11,
+    43,
+    54,
+    66
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.4597,
+        -0.2698,
+        1.326
+      ],
+      "right_hand": [
+        0.5191,
+        0.1212,
+        1.326
+      ],
+      "left_foot": [
+        -0.1969,
+        -0.0786,
+        0.129
+      ],
+      "right_foot": [
+        0.1969,
+        0.0786,
+        0.129
+      ],
+      "heading": [
+        0.3709,
+        -0.9287,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.4597,
+        -0.2698,
+        1.326
+      ],
+      "right_hand": [
+        0.5191,
+        0.1212,
+        1.326
+      ],
+      "left_foot": [
+        -0.1969,
+        -0.0786,
+        0.129
+      ],
+      "right_foot": [
+        0.1969,
+        0.0786,
+        0.129
+      ],
+      "heading": [
+        0.3636,
+        -0.9103,
+        -0.0
+      ]
+    }
+  }
+}

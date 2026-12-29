@@ -1,0 +1,97 @@
+{
+  "name": "laugh",
+  "category": "acting",
+  "frames": 92,
+  "fps": 30,
+  "seconds": 3.066667,
+  "loop": false,
+  "start_pose": "Standing relaxed",
+  "end_pose": "Upright after laughter",
+  "shot": {
+    "performance": "laugh"
+  },
+  "phase_ends": [
+    14,
+    63,
+    79,
+    92
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.53,
+        -0.08,
+        1.32
+      ],
+      "right_hand": [
+        0.53,
+        -0.08,
+        1.32
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.53,
+        -0.08,
+        1.32
+      ],
+      "right_hand": [
+        0.53,
+        -0.08,
+        1.32
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0103,
+        -0.0
+      ]
+    }
+  }
+}

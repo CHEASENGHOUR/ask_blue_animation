@@ -1,0 +1,96 @@
+{
+  "name": "right",
+  "category": "sequence",
+  "frames": 150,
+  "fps": 30,
+  "seconds": 5.0,
+  "loop": false,
+  "start_pose": "Standing front",
+  "end_pose": "Stopped after walking right",
+  "shot": {
+    "walk": "right",
+    "origin": [
+      -2,
+      0,
+      0
+    ]
+  },
+  "first_frame": {
+    "Red": {
+      "head": [
+        -2.0,
+        -0.0199,
+        3.2019
+      ],
+      "hips": [
+        -2.0,
+        -0.0001,
+        1.4119
+      ],
+      "left_hand": [
+        -2.5057,
+        0.001,
+        1.3119
+      ],
+      "right_hand": [
+        -1.4943,
+        0.001,
+        1.3119
+      ],
+      "left_foot": [
+        -2.205,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        -1.795,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -0.9999,
+        -0.0111
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        1.9579,
+        -0.19,
+        3.2019
+      ],
+      "hips": [
+        1.9571,
+        -0.19,
+        1.412
+      ],
+      "left_hand": [
+        1.9571,
+        -0.6957,
+        1.312
+      ],
+      "right_hand": [
+        1.9571,
+        0.3157,
+        1.312
+      ],
+      "left_foot": [
+        1.9971,
+        -0.36,
+        0.129
+      ],
+      "right_foot": [
+        1.9121,
+        -0.02,
+        0.129
+      ],
+      "heading": [
+        1.0,
+        -0.0,
+        0.0001
+      ]
+    }
+  }
+}

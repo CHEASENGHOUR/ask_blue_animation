@@ -1,0 +1,102 @@
+{
+  "name": "walk_right",
+  "category": "travel",
+  "frames": 96,
+  "fps": 30,
+  "seconds": 3.2,
+  "loop": true,
+  "start_pose": "Rightward walk, stride entry",
+  "end_pose": "Rightward walk, last frame before next stride",
+  "shot": {
+    "walk": "walk_right",
+    "origin": [
+      -1.9445,
+      0.0094,
+      0.0
+    ]
+  },
+  "cycle_frames": 32,
+  "stride_displacement": [
+    1.31,
+    -0.0,
+    0.0
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        -1.864,
+        -0.0074,
+        3.1902
+      ],
+      "hips": [
+        -1.9445,
+        0.0094,
+        1.3796
+      ],
+      "left_hand": [
+        -1.598,
+        -0.5245,
+        1.3548
+      ],
+      "right_hand": [
+        -2.1754,
+        0.5337,
+        1.3341
+      ],
+      "left_foot": [
+        -2.2259,
+        -0.1599,
+        0.1345
+      ],
+      "right_foot": [
+        -1.599,
+        0.1775,
+        0.1323
+      ],
+      "heading": [
+        0.9946,
+        -0.0875,
+        -0.0555
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        2.0245,
+        -0.0328,
+        3.2046
+      ],
+      "hips": [
+        1.9446,
+        -0.0093,
+        1.3902
+      ],
+      "left_hand": [
+        2.2508,
+        -0.5377,
+        1.3474
+      ],
+      "right_hand": [
+        1.7438,
+        0.5113,
+        1.337
+      ],
+      "left_foot": [
+        1.6973,
+        -0.1596,
+        0.129
+      ],
+      "right_foot": [
+        2.3078,
+        0.1791,
+        0.1385
+      ],
+      "heading": [
+        0.9953,
+        -0.0793,
+        -0.0555
+      ]
+    }
+  }
+}

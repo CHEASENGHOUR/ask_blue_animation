@@ -39,6 +39,8 @@ void direct(){
   subject=q[11]?3:0;
   V a={q[1],q[2],q[3]},d={q[4],q[5],q[6]},c={q[7],q[8],q[9]};
   switch(int(q[0])){
+   case 7:meetingPalms=true;break;
+   case 6:expression[q[1]>0?2:1]=q;break;
    case 0:orb(a,d,c);break;
    case 1:block(a,d,c);break;
    case 2:tube(a,d,q[10],c);break;

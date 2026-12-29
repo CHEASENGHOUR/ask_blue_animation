@@ -1,0 +1,93 @@
+{
+  "name": "double_take",
+  "category": "reaction",
+  "frames": 62,
+  "fps": 30,
+  "seconds": 2.066667,
+  "loop": false,
+  "start_pose": "Calm gaze at object",
+  "end_pose": "Looking back at object",
+  "shot": {
+    "performance": "double_take"
+  },
+  "default_end_face": "curious",
+  "accent_frame": 34,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.504,
+        -0.2549,
+        1.2593
+      ],
+      "right_hand": [
+        0.5648,
+        -0.0046,
+        1.2593
+      ],
+      "left_foot": [
+        -0.253,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.253,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        0.228,
+        -0.9737,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0026,
+        -0.011,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5042,
+        -0.2541,
+        1.2585
+      ],
+      "right_hand": [
+        0.5646,
+        -0.0038,
+        1.2585
+      ],
+      "left_foot": [
+        -0.253,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.253,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        0.228,
+        -0.9736,
+        -0.006
+      ]
+    }
+  }
+}

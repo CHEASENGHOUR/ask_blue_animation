@@ -1,0 +1,93 @@
+{
+  "name": "angry_snap",
+  "category": "reaction",
+  "frames": 44,
+  "fps": 30,
+  "seconds": 1.466667,
+  "loop": false,
+  "start_pose": "Standing still",
+  "end_pose": "Upright after pointing",
+  "shot": {
+    "performance": "angry_snap"
+  },
+  "default_end_face": "annoyed",
+  "accent_frame": 13,
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5565,
+        0.0966,
+        1.2593
+      ],
+      "right_hand": [
+        0.4503,
+        -0.341,
+        1.2593
+      ],
+      "left_foot": [
+        -0.232,
+        0.1008,
+        0.129
+      ],
+      "right_foot": [
+        0.232,
+        -0.1008,
+        0.129
+      ],
+      "heading": [
+        -0.3986,
+        -0.9171,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.278
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.394
+      ],
+      "left_hand": [
+        -0.5565,
+        0.0966,
+        1.2593
+      ],
+      "right_hand": [
+        0.4503,
+        -0.341,
+        1.2593
+      ],
+      "left_foot": [
+        -0.232,
+        0.1008,
+        0.129
+      ],
+      "right_foot": [
+        0.232,
+        -0.1008,
+        0.129
+      ],
+      "heading": [
+        -0.3986,
+        -0.9171,
+        -0.0
+      ]
+    }
+  }
+}

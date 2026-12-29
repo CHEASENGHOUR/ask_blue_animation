@@ -1,0 +1,97 @@
+{
+  "name": "sit_down",
+  "category": "acting",
+  "frames": 111,
+  "fps": 30,
+  "seconds": 3.7,
+  "loop": false,
+  "start_pose": "Standing in front of chair",
+  "end_pose": "Seated, hands on lap",
+  "shot": {
+    "performance": "sit_down"
+  },
+  "phase_ends": [
+    33,
+    76,
+    97,
+    111
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.7984,
+        -0.608,
+        3.2912
+      ],
+      "hips": [
+        0.716,
+        -0.5452,
+        1.41
+      ],
+      "left_hand": [
+        0.4948,
+        -1.0706,
+        1.3486
+      ],
+      "right_hand": [
+        1.1636,
+        -0.1922,
+        1.3486
+      ],
+      "left_foot": [
+        0.6011,
+        -0.7292,
+        0.129
+      ],
+      "right_foot": [
+        0.8628,
+        -0.3855,
+        0.129
+      ],
+      "heading": [
+        0.7944,
+        -0.6049,
+        -0.055
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        -0.0592,
+        0.0776,
+        2.8698
+      ],
+      "hips": [
+        -0.1116,
+        0.1175,
+        0.987
+      ],
+      "left_hand": [
+        0.0998,
+        -0.3262,
+        1.258
+      ],
+      "right_hand": [
+        0.3724,
+        0.0318,
+        1.258
+      ],
+      "left_foot": [
+        0.3226,
+        -0.5172,
+        0.129
+      ],
+      "right_foot": [
+        0.5844,
+        -0.1735,
+        0.129
+      ],
+      "heading": [
+        0.7951,
+        -0.6054,
+        -0.035
+      ]
+    }
+  }
+}

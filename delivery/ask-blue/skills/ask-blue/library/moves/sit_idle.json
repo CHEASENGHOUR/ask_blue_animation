@@ -1,0 +1,97 @@
+{
+  "name": "sit_idle",
+  "category": "acting",
+  "frames": 106,
+  "fps": 30,
+  "seconds": 3.533333,
+  "loop": false,
+  "start_pose": "Seated, hands on lap",
+  "end_pose": "Seated after a weight shift",
+  "shot": {
+    "performance": "sit_idle"
+  },
+  "phase_ends": [
+    16,
+    75,
+    91,
+    106
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        -0.0778,
+        0.0593,
+        2.87
+      ],
+      "hips": [
+        -0.1273,
+        0.0969,
+        0.987
+      ],
+      "left_hand": [
+        0.0841,
+        -0.3468,
+        1.258
+      ],
+      "right_hand": [
+        0.3567,
+        0.0112,
+        1.258
+      ],
+      "left_foot": [
+        0.3226,
+        -0.5172,
+        0.129
+      ],
+      "right_foot": [
+        0.5844,
+        -0.1735,
+        0.129
+      ],
+      "heading": [
+        0.7952,
+        -0.6055,
+        -0.033
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        -0.0201,
+        0.117,
+        2.8688
+      ],
+      "hips": [
+        -0.111,
+        0.1183,
+        0.987
+      ],
+      "left_hand": [
+        0.1004,
+        -0.3254,
+        1.258
+      ],
+      "right_hand": [
+        0.373,
+        0.0326,
+        1.258
+      ],
+      "left_foot": [
+        0.3226,
+        -0.5172,
+        0.129
+      ],
+      "right_foot": [
+        0.5844,
+        -0.1735,
+        0.129
+      ],
+      "heading": [
+        0.7749,
+        -0.59,
+        -0.0379
+      ]
+    }
+  }
+}

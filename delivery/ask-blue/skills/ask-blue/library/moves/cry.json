@@ -1,0 +1,97 @@
+{
+  "name": "cry",
+  "category": "acting",
+  "frames": 110,
+  "fps": 30,
+  "seconds": 3.666667,
+  "loop": false,
+  "start_pose": "Standing, hands down",
+  "end_pose": "Head bowed slightly, hands near chest after wiping eyes",
+  "shot": {
+    "performance": "cry"
+  },
+  "phase_ends": [
+    19,
+    76,
+    94,
+    110
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.56,
+        -0.11,
+        1.32
+      ],
+      "right_hand": [
+        0.56,
+        -0.11,
+        1.32
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        -0.1823,
+        3.2852
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.35,
+        -0.58,
+        2.18
+      ],
+      "right_hand": [
+        0.35,
+        -0.58,
+        2.18
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0142,
+        -0.0986
+      ]
+    }
+  }
+}

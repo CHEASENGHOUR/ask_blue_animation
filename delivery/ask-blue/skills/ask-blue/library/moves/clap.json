@@ -1,0 +1,97 @@
+{
+  "name": "clap",
+  "category": "acting",
+  "frames": 81,
+  "fps": 30,
+  "seconds": 2.7,
+  "loop": false,
+  "start_pose": "Hands apart",
+  "end_pose": "Hands lowered after applause",
+  "shot": {
+    "performance": "clap"
+  },
+  "phase_ends": [
+    14,
+    54,
+    69,
+    81
+  ],
+  "first_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.54,
+        -0.09,
+        1.334
+      ],
+      "right_hand": [
+        0.54,
+        -0.09,
+        1.334
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "last_frame": {
+    "Red": {
+      "head": [
+        0.0,
+        0.0,
+        3.294
+      ],
+      "hips": [
+        0.0,
+        0.0,
+        1.41
+      ],
+      "left_hand": [
+        -0.54,
+        -0.09,
+        1.334
+      ],
+      "right_hand": [
+        0.54,
+        -0.09,
+        1.334
+      ],
+      "left_foot": [
+        -0.212,
+        0.0,
+        0.129
+      ],
+      "right_foot": [
+        0.212,
+        0.0,
+        0.129
+      ],
+      "heading": [
+        -0.0,
+        -0.9944,
+        -0.0
+      ]
+    }
+  }
+}

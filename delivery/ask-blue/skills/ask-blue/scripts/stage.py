@@ -77,6 +77,8 @@ def sub(k,current):
     return bg,draw(bg)
 
 lib=dll
+lib.walking_cast.argtypes=[c.c_void_p,c.c_int]
+lib.walking_cast.restype=None
 lib.direct_frame.argtypes=[c.c_void_p]*3
 lib.direct_frame.restype=None
 lib.style.argtypes=[c.c_int,c.c_void_p]
@@ -92,8 +94,10 @@ def sample(k,t,custom=None):
     if custom:
         scene,frame=custom
         a,mat,cue=scene.sample(frame+t)
+        lib.walking_cast(stage,scene.walking)
         lib.direct_frame(stage,mat.ctypes.data,cue.ctypes.data)
     else:
+        lib.walking_cast(stage,0)
         lib.direct_frame(stage,None,None)
         a=shots[k]
     if t and not custom:
@@ -133,8 +137,9 @@ def render(k):
         def draw(t):
             return sample(shot.k,t,(shot,j))
         out=draw(0)
-        if shot.shutter and 0<j<shot.frames-1:
-            sides=cv.addWeighted(draw(-shot.shutter),.5,draw(shot.shutter),.5,0)
+        exposure=shot.shutter_at(j) if hasattr(shot,"shutter_at") else shot.shutter
+        if exposure and 0<j<shot.frames-1:
+            sides=cv.addWeighted(draw(-exposure),.5,draw(exposure),.5,0)
             out=cv.addWeighted(out,.5,sides,.5,0)
         return cv.GaussianBlur(out,(3,3),.49)
     out=sample(k,0)
