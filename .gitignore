@@ -1,0 +1,6 @@
+# This checkout is a private production workspace. Only expose the portable release by default.
+/*
+!/.gitignore
+!/delivery/
+/delivery/*
+!/delivery/ask-blue/

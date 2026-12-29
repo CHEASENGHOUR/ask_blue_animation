@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask Blue"
+  short_description: "Animate Blue, Red and Pip from a short script"
+  default_prompt: "Use $ask-blue to plan and render my script with the available Style C actions."
